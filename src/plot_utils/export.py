@@ -84,7 +84,8 @@ def export_figure_data(fig, filename, folder='test_outputs'):
     df = pd.DataFrame(data, columns=["Axis", "Label", "X", "Y"])
 
     with open(f"{folder}/{filename}"
-              f"_{dt.datetime.now().strftime(r'%Y-%m-%d_%H-%M-%S')}",
+              f"_{dt.datetime.now().strftime(r'%Y-%m-%d_%H-%M-%S')}"
+              f".txt",
               "w", encoding="utf-8", newline="") as f:
 
         if fig._suptitle is not None:
@@ -122,4 +123,4 @@ def export(fig, folder, filename, dpi=300, **kwargs):
     None
     """
     export_figure(fig, folder, filename, dpi=dpi, **kwargs)
-    export_figure_data(fig, filename=f"{filename}_data.txt", folder=folder)
+    export_figure_data(fig, filename=f"{filename}_data", folder=folder)
